@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#704321"><title>Laporan Anyaman</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><div class="logo">🧺</div><div><h1>Laporan Anyaman</h1><p>Catat rapi, usaha makin maju</p></div></div>
+  <div class="date" id="today"></div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="welcome"><span>Ringkasan usaha</span><h2>Selamat bekerja! 👋</h2><p>Semua catatan anyaman tersimpan di perangkat ini.</p></div>
+  <div class="stats">
+    <article><small>Produksi hari ini</small><strong id="sToday">0</strong><small>pcs</small></article>
+    <article><small>Total stok produk</small><strong id="sStock">0</strong><small>pcs</small></article>
+    <article><small>Total pemasukan</small><strong id="sIncome">Rp0</strong></article>
+    <article><small>Jumlah catatan</small><strong id="sRecords">0</strong><small>transaksi</small></article>
+  </div>
+  <div class="panel"><h3>Menu cepat</h3><div class="quick">
+    <button onclick="showPage('production')">＋ Catat Produksi</button><button onclick="showPage('stock')">▦ Kelola Stok</button>
+    <button onclick="showPage('sales')">↗ Catat Penjualan</button><button onclick="showPage('reports')">▤ Lihat Laporan</button>
+  </div></div>
+  <div class="panel"><h3>Aktivitas terbaru</h3><div id="recent" class="empty">Belum ada aktivitas. Mulai dengan mencatat produksi.</div></div>
+</section>
+
+<section id="production" class="page">
+ <div class="section-head"><h2>Catat Produksi</h2><p>Masukkan hasil pekerjaan pengrajin.</p></div>
+ <form id="productionForm" class="panel">
+  <label>Tanggal<input name="date" type="date" required></label>
+  <label>Nama pengrajin<input name="worker" placeholder="Contoh: Siti" required></label>
+  <label>Nama / jenis produk<input name="product" placeholder="Contoh: Keranjang rotan" required></label>
+  <div class="two"><label>Jumlah (pcs)<input name="qty" type="number" min="1" required></label><label>Upah per pcs (Rp)<input name="wage" type="number" min="0" value="0"></label></div>
+  <label>Catatan<textarea name="note" placeholder="Ukuran, kualitas, atau keterangan"></textarea></label>
+  <button class="primary">Simpan Produksi</button>
+ </form>
+</section>
+
+<section id="stock" class="page">
+ <div class="section-head"><h2>Stok Produk</h2><p>Tambah stok awal atau koreksi stok secara manual.</p></div>
+ <form id="stockForm" class="panel">
+  <label>Nama produk<input name="product" placeholder="Nama produk" required></label>
+  <div class="two"><label>Jumlah masuk<input name="qty" type="number" min="1" required></label><label>Harga modal/pcs (Rp)<input name="cost" type="number" min="0" value="0"></label></div>
+  <button class="primary">Tambah Stok</button>
+ </form>
+ <div class="panel"><h3>Daftar stok</h3><div id="stockList" class="empty">Belum ada stok.</div></div>
+</section>
+
+<section id="sales" class="page">
+ <div class="section-head"><h2>Penjualan / Pengiriman</h2><p>Catat produk keluar dan pembayaran pelanggan.</p></div>
+ <form id="salesForm" class="panel">
+  <label>Tanggal<input name="date" type="date" required></label>
+  <label>Nama pelanggan<input name="customer" placeholder="Nama pembeli" required></label>
+  <label>Produk<select name="product" id="saleProduct" required><option value="">Pilih produk</option></select></label>
+  <div class="two"><label>Jumlah (pcs)<input name="qty" type="number" min="1" required></label><label>Harga jual/pcs (Rp)<input name="price" type="number" min="0" required></label></div>
+  <label>Status pembayaran<select name="payment"><option>Lunas</option><option>Belum lunas</option></select></label>
+  <label>Catatan<textarea name="note"></textarea></label>
+  <button class="primary">Simpan Penjualan</button>
+ </form>
+</section>
+
+<section id="reports" class="page">
+ <div class="section-head"><h2>Laporan</h2><p>Rekap produksi, stok, dan penjualan.</p></div>
+ <div class="panel"><label>Filter bulan<input id="monthFilter" type="month"></label><div id="reportSummary"></div>
+ <div class="actions"><button class="primary" onclick="printReport()">Cetak / Simpan PDF</button><button onclick="exportCSV()">Unduh CSV</button></div></div>
+ <div class="panel"><h3>Riwayat catatan</h3><div id="history" class="empty">Belum ada catatan.</div></div>
+ <div class="panel"><h3>Cadangan data</h3><p class="muted">Simpan salinan data agar aman saat berganti HP.</p><div class="actions"><button onclick="backupData()">Ekspor backup</button><label class="filebtn">Pulihkan backup<input type="file" accept="application/json" onchange="restoreData(event)"></label></div></div>
+</section>
+
+<section id="about" class="page">
+ <div class="about-card"><div class="bigbasket">🧺</div><h2>Laporan Anyaman</h2><p>Aplikasi sederhana untuk membantu pengrajin mencatat produksi, stok, penjualan, dan laporan usaha anyaman.</p><span class="tag">OFFLINE • DATA DI PERANGKAT</span></div>
+ <div class="panel"><h3>Catatan penggunaan</h3><ul><li>Data disimpan di penyimpanan lokal HP.</li><li>Ekspor backup secara berkala.</li><li>Hapus data aplikasi dapat menghilangkan catatan jika belum dicadangkan.</li></ul><button class="danger" onclick="clearAll()">Hapus seluruh data</button></div>
+</section>
+</main>
+<nav class="bottom"><button class="selected" data-page="home" onclick="showPage('home')">⌂<small>Beranda</small></button><button data-page="production" onclick="showPage('production')">＋<small>Produksi</small></button><button data-page="stock" onclick="showPage('stock')">▦<small>Stok</small></button><button data-page="reports" onclick="showPage('reports')">▤<small>Laporan</small></button><button data-page="about" onclick="showPage('about')">●<small>Profil</small></button></nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
